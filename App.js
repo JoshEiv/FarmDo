@@ -1,4 +1,3 @@
-// App.js
 import React, { useState, useEffect } from "react";
 import {
   View,
@@ -33,7 +32,7 @@ import {
 
 const Stack = createNativeStackNavigator();
 
-// ---------------- LOGIN SCREEN ----------------
+//  LOGIN SCREEN 
 function LoginScreen({ navigation }) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -97,17 +96,16 @@ function LoginScreen({ navigation }) {
   );
 }
 
-// ---------------- HOME SCREEN ----------------
+//  HOME SCREEN 
 function HomeScreen({ navigation }) {
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
   const [activities, setActivities] = useState([]);
   const [editId, setEditId] = useState(null);
-  const [aboutVisible, setAboutVisible] = useState(false); // Modal toggle
+  const [aboutVisible, setAboutVisible] = useState(false); 
 
   const activitiesRef = collection(db, "activities");
 
-  // Load current user's activities
   const loadActivities = async () => {
     const user = auth.currentUser;
     if (!user) return;
@@ -286,7 +284,7 @@ function HomeScreen({ navigation }) {
   );
 }
 
-// ---------------- STYLES ----------------
+// STYLES 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
@@ -364,7 +362,7 @@ const styles = StyleSheet.create({
   },
 });
 
-// ---------------- APP NAVIGATION ----------------
+//  APP NAVIGATION 
 export default function App() {
   return (
     <NavigationContainer>
